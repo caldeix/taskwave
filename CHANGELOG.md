@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de TaskWave. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.3.5] - 2026-11-14
+
+### Cambiado
+
+- Al apuntar horas a mano, la hora de inicio ya no sale a las 09:00: empieza a la hora actual menos lo dedicado (20m a las 10:15 → 09:55) y se recalcula al cambiar lo dedicado, hasta que la cambies tú. Al editar una entrada se mantiene su hora.
+- La API de automatización (`logHours`) hace lo mismo cuando no se le pasa la hora de inicio.
+
 ## [1.3.4] - 2026-11-13
 
 ### Corregido
