@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   adjustSpent,
+  defaultStartTime,
   groupByDay,
   parseEntry,
   timeOf,
@@ -109,5 +110,19 @@ describe('adjustSpent, timeOf y worklogFromData', () => {
     expect(
       worklogFromData('w', { taskId: 't', date: '2026-11-05', minutes: 30, source: 'timer' }),
     ).toMatchObject({ id: 'w', minutes: 30, source: 'timer', projectId: null, startedAtMs: null })
+  })
+})
+
+describe('defaultStartTime (v1.3.5)', () => {
+  const at = (h: number, m: number) => new Date(2026, 10, 14, h, m)
+
+  it('la hora actual menos lo dedicado', () => {
+    expect(defaultStartTime(20, at(10, 15))).toBe('09:55')
+    expect(defaultStartTime(90, at(18, 0))).toBe('16:30')
+  })
+
+  it('sin duración, la hora actual; nunca antes de las 00:00', () => {
+    expect(defaultStartTime(null, at(8, 5))).toBe('08:05')
+    expect(defaultStartTime(30, at(0, 10))).toBe('00:00')
   })
 })

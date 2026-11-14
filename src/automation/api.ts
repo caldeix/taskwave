@@ -25,7 +25,7 @@ import { templatesQuery } from '@/data/templates'
 import { taskWorklogsQuery } from '@/data/worklogs'
 import { commentFromData } from '@/domain/comments'
 import { todayKey } from '@/domain/dates'
-import { formatDuration } from '@/domain/duration'
+import { formatDuration, parseDuration } from '@/domain/duration'
 import { isOverdue } from '@/domain/kanban'
 import { checkRelation, isLinkType, searchTasks } from '@/domain/links'
 import { isClosedStatus, type TaskStatus } from '@/domain/status'
@@ -34,7 +34,7 @@ import { taskFromData, type Task, type TaskScope } from '@/domain/task'
 import { validateNewTask, type NewTaskInput } from '@/domain/taskCreate'
 import { inputFromTemplate, subtaskInputs, templateFromData } from '@/domain/templates'
 import { todaySections } from '@/domain/today'
-import { parseEntry, worklogFromData } from '@/domain/worklog'
+import { defaultStartTime, parseEntry, worklogFromData } from '@/domain/worklog'
 import { db } from '@/lib/firebase'
 import { i18n } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
@@ -404,7 +404,8 @@ export function createAutomationApi() {
       {
         date: normalizeDate(entry.date ?? 'hoy', today()) ?? today(),
         duration,
-        startTime: entry.start ?? '09:00',
+        // Sin hora de inicio, la actual menos lo dedicado, como en el formulario (v1.3.5).
+        startTime: entry.start ?? defaultStartTime(parseDuration(duration, hoursPerDay())),
         note: entry.note ?? '',
       },
       today(),
@@ -512,7 +513,7 @@ export function createAutomationApi() {
         'setStatus(key, status)': 'pendiente, en curso, paralizada, realizada, descartada o ko.',
         'move(key, project)': 'Cambia de proyecto (cambia la clave); devuelve la nueva.',
         'logHours(key, { duration, date, start, note })':
-          'Apunta horas (por defecto hoy a las 09:00).',
+          'Apunta horas (por defecto hoy, empezando a la hora actual menos lo dedicado).',
         'comment(key, text)': 'Comentario en markdown.',
         'link(key, type, otherKey)':
           'blocks, blocked_by, causes, caused_by, relates, parent o child.',

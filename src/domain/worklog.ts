@@ -99,6 +99,17 @@ export function parseEntry(
   }
 }
 
+/**
+ * Hora de inicio propuesta para una entrada a mano (v1.3.5): la hora actual menos lo que se ha
+ * dedicado, como si se acabara de terminar. Sin duración, la hora actual. Una entrada es de un
+ * solo día, así que no baja de las 00:00.
+ */
+export function defaultStartTime(minutes: number | null, now: Date = new Date()): string {
+  const nowMin = now.getHours() * 60 + now.getMinutes()
+  const start = Math.max(0, nowMin - (minutes ?? 0))
+  return `${String(Math.floor(start / 60)).padStart(2, '0')}:${String(start % 60).padStart(2, '0')}`
+}
+
 /** `HH:mm` de una marca de tiempo, en hora local. */
 export function timeOf(ms: number | null): string {
   if (ms === null) return ''
