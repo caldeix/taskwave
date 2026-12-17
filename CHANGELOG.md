@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de TaskWave. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.3.6] - 2026-12-17
+
+### Seguridad
+
+- Librerías al día por las alertas de Dependabot: `vite` 8.4, `vue-i18n` 11.5, `dompurify` 3.5 y `firebase` 13.5, además de las de desarrollo (`firebase-tools`, `eslint`, `typescript-eslint` y `@vue/test-utils`).
+- `overrides` en `package.json` para las librerías indirectas que sus dueños aún no han actualizado: `tar`, `glob`, `minimatch`, `uuid` y `@opentelemetry/core`. Solo las usan herramientas de desarrollo; se podrán quitar al pasar a `firebase-tools` 16 y cuando las demás se actualicen.
+
 ## [1.3.5] - 2026-11-14
 
 ### Cambiado
